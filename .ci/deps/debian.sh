@@ -2,6 +2,7 @@
 
 # TODO(crueter): surely there's *some* way to dedupe this... right???
 
+apt update
 apt install -y gpg
 
 wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null \
