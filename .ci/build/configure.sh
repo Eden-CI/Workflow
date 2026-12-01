@@ -71,7 +71,7 @@ COMMON_FLAGS=(
 	-DUSE_DISCORD_PRESENCE=ON
 
 	# LTO
-	-DENABLE_LTO="${LTO:-ON}"
+	# -DENABLE_LTO="${LTO:-ON}"
 
 	# Many distros do not package sirit, so let's bundle it anyways
 	-DYUZU_USE_BUNDLED_SIRIT="${SIRIT:-ON}"
