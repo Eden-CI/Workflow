@@ -3,7 +3,8 @@
 # TODO(crueter): surely there's *some* way to dedupe this... right???
 
 apt update
-apt install -y gpg
+apt install -y --reinstall gpg ca-certificates
+update-ca-certificates
 
 wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null \
 	| gpg --dearmor - | tee /usr/share/keyrings/kitware-archive-keyring.gpg >/dev/null
