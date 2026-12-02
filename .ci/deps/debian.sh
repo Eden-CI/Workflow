@@ -1,5 +1,8 @@
 #!/bin/sh -e
 
+apt update
+apt install -y curl
+
 cmake_ver=4.5.1
 dir="cmake-${cmake_ver}-linux-$(uname -m)"
 
