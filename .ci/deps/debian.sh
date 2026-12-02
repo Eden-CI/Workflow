@@ -1,19 +1,19 @@
 #!/bin/sh -e
 
-# TODO(crueter): surely there's *some* way to dedupe this... right???
+cmake_ver=4.5.1
+dir="cmake-${cmake_ver}-linux-$(uname -m)"
 
-apt update
-apt install -y --reinstall gpg ca-certificates
-update-ca-certificates
+curl -fsSL "https://github.com/Kitware/CMake/releases/download/v${cmake_ver}/$dir.tar.gz" \
+	| tar xz -C /opt
 
-wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null \
-	| gpg --dearmor - | tee /usr/share/keyrings/kitware-archive-keyring.gpg >/dev/null
+ln -s "/opt/$dir/bin/cmake" /usr/local/bin/cmake
+ln -s "/opt/$dir/bin/ctest" /usr/local/bin/ctest
+ln -s "/opt/$dir/bin/cpack" /usr/local/bin/cpack
 
-echo 'deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ resolute main' \
-	| tee /etc/apt/sources.list.d/kitware.list >/dev/null
+cmake --version
 
 # all versions...?
-set -- autoconf glslang-tools cmake git gcc-16 g++-16 ninja-build \
+set -- autoconf glslang-tools git gcc-16 g++-16 ninja-build \
     qt6-tools-dev libtool nasm pkg-config nlohmann-json3-dev spirv-headers \
     libglu1-mesa-dev libhidapi-dev libpulse-dev libudev-dev \
     libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 \
@@ -29,5 +29,3 @@ set -- autoconf glslang-tools cmake git gcc-16 g++-16 ninja-build \
 
 apt update
 apt install -y "$@"
-
-cmake --version
