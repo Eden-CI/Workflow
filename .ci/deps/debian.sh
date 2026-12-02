@@ -1,9 +1,22 @@
 #!/bin/sh -e
 
-# TODO(crueter): surely there's *some* way to dedupe this... right???
+apt update
+apt install -y curl
+
+cmake_ver=4.5.1
+dir="cmake-${cmake_ver}-linux-$(uname -m)"
+
+curl -fsSL "https://github.com/Kitware/CMake/releases/download/v${cmake_ver}/$dir.tar.gz" \
+	| tar xz -C /opt
+
+ln -s "/opt/$dir/bin/cmake" /usr/local/bin/cmake
+ln -s "/opt/$dir/bin/ctest" /usr/local/bin/ctest
+ln -s "/opt/$dir/bin/cpack" /usr/local/bin/cpack
+
+cmake --version
 
 # all versions...?
-set -- autoconf glslang-tools cmake git gcc-16 g++-16 ninja-build \
+set -- autoconf glslang-tools git gcc-16 g++-16 ninja-build \
     qt6-tools-dev libtool nasm pkg-config nlohmann-json3-dev spirv-headers \
     libglu1-mesa-dev libhidapi-dev libpulse-dev libudev-dev \
     libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 \
