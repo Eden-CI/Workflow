@@ -13,9 +13,7 @@ runs:
   using: composite
   steps:
     - name: Install sccache
-      uses: Eden-CI/sccache-action@master
-      with:
-        disable_annotations: true
+      uses: Mozilla-Actions/sccache-action@v0.0.11
 
     - name: Download Forgejo environment
       uses: actions/download-artifact@v8
