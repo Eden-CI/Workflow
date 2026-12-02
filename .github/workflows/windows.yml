@@ -162,7 +162,7 @@ jobs:
       - name: Install LLVM/Clang
         uses: Nerixyz/install-llvm-action@feat/new-llvm-versions
         with:
-          version: "22.1.4"
+          version: 23
           env: true
 
       - name: Check LLVM/Clang
