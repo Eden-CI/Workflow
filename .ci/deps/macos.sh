@@ -19,15 +19,12 @@ brew install --formula --quiet \
   lld \
   llvm \
   lz4 \
-  molten-vk \
   ninja \
-  nlohmann-json \
   openssl \
   opus \
   pkg-config \
   speexdsp \
   spirv-headers \
-  spirv-tools \
   vulkan-headers \
   vulkan-loader \
   vulkan-utility-libraries \

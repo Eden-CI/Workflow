@@ -17,7 +17,6 @@ set -- \
 	curl \
 	enet \
 	ffnvcodec-headers \
-	fmt \
 	gamemode \
 	git \
 	glslang \
@@ -32,11 +31,8 @@ set -- \
 	lld \
 	llvm \
     lxqt-qtplugin \
-	mbedtls \
-	mold \
 	nasm \
 	ninja \
-	nlohmann-json \
 	patchelf \
 	pulseaudio \
 	pulseaudio-alsa \
@@ -45,7 +41,6 @@ set -- \
 	qt6-tools \
 	qt6-charts \
 	spirv-headers \
-	spirv-tools \
 	strace \
 	unzip \
 	vulkan-headers \
