@@ -36,15 +36,14 @@ compiler() {
 }
 
 gcc=$(compiler gcc standard)
+clang=$(compiler clang standard)
 pgo=$(compiler clang pgo)
 
-compilers="[$gcc"
-
 if use_extra; then
-	compilers="$compilers, $pgo"
+	compilers="[$gcc, $pgo]"
+else
+	compilers="[$clang]"
 fi
-
-compilers="$compilers]"
 
 echo "Compilers: $compilers"
 echo "compiler=${compilers}" >>"$GITHUB_OUTPUT"
