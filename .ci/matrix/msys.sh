@@ -9,7 +9,7 @@ arch() {
 	EOF
 }
 
-AMD64="$(arch windows-latest amd64 UCRT64)"
+AMD64="$(arch "[self-hosted, windows, x64]" amd64 UCRT64)"
 ALLY="$(arch windows-latest rog-ally UCRT64)"
 ARM64="$(arch windows-11-arm arm64 CLANGARM64)"
 
