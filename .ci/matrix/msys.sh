@@ -5,13 +5,13 @@
 
 arch() {
 	cat <<-EOF
-		"runs-on": "$1", "arch": "$2", "msystem": "$3"
+		"runs-on": $1, "arch": "$2", "msystem": "$3"
 	EOF
 }
 
-AMD64="$(arch windows-latest amd64 UCRT64)"
-ALLY="$(arch windows-latest rog-ally UCRT64)"
-ARM64="$(arch windows-11-arm arm64 CLANGARM64)"
+AMD64="$(arch '["self-hosted", "windows", "x64"]' amd64 UCRT64)"
+ALLY="$(arch '"windows-latest"' rog-ally UCRT64)"
+ARM64="$(arch '"windows-11-arm"' arm64 CLANGARM64)"
 
 PGO='"program": "clang", "target": "pgo"'
 CLANG='"program": "clang", "target": "standard"'
