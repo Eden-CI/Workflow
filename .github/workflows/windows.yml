@@ -96,7 +96,7 @@ jobs:
       - name: Install Packages
         shell: msys2 {0}
         run: |
-          pacman -S --noconfirm --needed git make autoconf libtool automake-wrapper patch jq pactoys ninja
+          pacman -Syu --noconfirm --needed git make autoconf libtool automake-wrapper patch jq pactoys ninja
 
           pacboy -S --noconfirm --needed \
             qt6-tools:p qt6-translations:p qt6-svg:p \
