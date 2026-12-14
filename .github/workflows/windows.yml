@@ -91,11 +91,20 @@ jobs:
       - name: Update
         continue-on-error: true
         shell: msys2 {0}
-        run: pacman -Syu --noconfirm
+        run: |
+          which pacman
+          cygpath -w /var/lib/pacman/db.lck
+          ls -la /var/lib/pacman/db.lck 2>/dev/null || echo "no lockfile"
+
+          rm -f /var/lib/pacman/db.lck
+
+          pacman -Syu --noconfirm
 
       - name: Install Packages
         shell: msys2 {0}
         run: |
+          rm -f /var/lib/pacman/db.lck
+
           pacman -Syu --noconfirm --needed git make autoconf libtool automake-wrapper patch jq pactoys ninja
 
           pacboy -S --noconfirm --needed \
