@@ -42,7 +42,7 @@ pgo=$(compiler clang pgo)
 if use_extra; then
 	compilers="[$gcc, $pgo]"
 else
-	compilers="[$gcc]"
+	compilers="[$clang]"
 fi
 
 echo "Compilers: $compilers"
