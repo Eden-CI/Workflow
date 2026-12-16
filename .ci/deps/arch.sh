@@ -65,6 +65,17 @@ for _ in 1 2 3; do
 	if pacman -Syu --noconfirm --overwrite "*" "$@"; then break; fi
 done
 
+# GCC 16.2.1 is somehow still not in the ALARM repos
+# so use a manually compiled version instead
+if [ "$TARGET" = "aarch64" ]; then
+	mkdir -p pkg
+	wget https://github.com/crueter-ci/gcc/releases/download/16.2.1/gcc-packages.tar.zst
+	tar xf gcc-packages.tar.zst -C pkg
+	pacman -U --noconfirm pkg/*.pkg.*
+
+	rm -rf pkg gcc-packages.tar.zst
+fi
+
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
 wget --retry-connrefused --tries=30 "$EXTRA_PACKAGES"
