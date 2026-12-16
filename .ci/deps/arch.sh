@@ -67,7 +67,7 @@ done
 
 # GCC 16.2.1 is somehow still not in the ALARM repos
 # so use a manually compiled version instead
-if [ "$ARCH" = "aarch64" ]; then
+if [ "$TARGET" = "aarch64" ]; then
 	mkdir -p pkg
 	wget https://github.com/crueter-ci/gcc/releases/download/16.2.1/gcc-packages.tar.zst
 	tar xf gcc-packages.tar.zst -C pkg
