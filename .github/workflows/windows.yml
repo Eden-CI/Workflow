@@ -144,6 +144,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Set up MSVC
+        uses: Eden-CI/msvc-dev-cmd@master
+        with:
+          arch: ${{ matrix.os.arch }}
+
+      # needed to prevent toolset version mismatches in pcm files
+      - name: Set sccache GHA version
+        run: |
+          echo "SCCACHE_GHA_VERSION=${VCToolsVersion}" >> "$GITHUB_ENV"
+
       - name: Setup
         uses: ./.github/workflows/setup
         with:
@@ -153,11 +163,6 @@ jobs:
       - name: Load payload environment
         shell: bash
         run: . ./.ci/fj/load-env.sh
-
-      - name: Set up MSVC
-        uses: Eden-CI/msvc-dev-cmd@master
-        with:
-          arch: ${{ matrix.os.arch }}
 
       - name: Install LLVM/Clang
         uses: Nerixyz/install-llvm-action@feat/new-llvm-versions
