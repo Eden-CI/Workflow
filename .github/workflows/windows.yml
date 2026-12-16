@@ -151,6 +151,7 @@ jobs:
 
       # needed to prevent toolset version mismatches in pcm files
       - name: Set sccache GHA version
+        shell: bash
         run: |
           echo "SCCACHE_GHA_VERSION=${VCToolsVersion}" >> "$GITHUB_ENV"
 
