@@ -149,11 +149,19 @@ jobs:
         with:
           arch: ${{ matrix.os.arch }}
 
+      - name: Install LLVM/Clang
+        uses: Nerixyz/install-llvm-action@feat/new-llvm-versions
+        with:
+          version: 23
+          env: true
+
+
       # needed to prevent toolset version mismatches in pcm files
       - name: Set sccache GHA version
         shell: bash
         run: |
-          echo "SCCACHE_GHA_VERSION=${VCToolsVersion}" >> "$GITHUB_ENV"
+          clang-cl -print-effective-triple
+          echo "SCCACHE_GHA_VERSION=$(clang-cl -print-effective-triple)" >> "$GITHUB_ENV"
 
       - name: Setup
         uses: ./.github/workflows/setup
@@ -164,12 +172,6 @@ jobs:
       - name: Load payload environment
         shell: bash
         run: . ./.ci/fj/load-env.sh
-
-      - name: Install LLVM/Clang
-        uses: Nerixyz/install-llvm-action@feat/new-llvm-versions
-        with:
-          version: 23
-          env: true
 
       - name: Check LLVM/Clang
         shell: bash
